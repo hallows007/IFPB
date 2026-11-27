@@ -1,5 +1,5 @@
 def exibir_descricao():
-    with open("produtos.csv", "r") as arquivo:
+    with open("produtos.csv", "r", encoding="utf-8") as arquivo:
         categorias = []
         next(arquivo)
         for linha in arquivo:
@@ -8,8 +8,9 @@ def exibir_descricao():
                 categorias.append(segunda_coluna)
         print(categorias)
 
+
 def maior_valor():
-    with open("produtos.csv", "r") as arquivo:
+    with open("produtos.csv", "r", encoding="utf-8") as arquivo:
         valores = []
         next(arquivo)
         for linha in arquivo:
@@ -18,8 +19,9 @@ def maior_valor():
             valores.append(valor)
         print(max(valores))
 
+
 def media_preco():
-    with open("produtos.csv","r") as arquivo:
+    with open("produtos.csv", "r", encoding="utf-8") as arquivo:
         valores = []
         next(arquivo)
         for linha in arquivo:
@@ -28,10 +30,10 @@ def media_preco():
             valores.append(valor)
         media = sum(valores) / len(valores)
         print(f'{media:.2f}')
-        
+
 
 def maior_noventa():
-    with open("produtos.csv", "r") as arquivo:
+    with open("produtos.csv", "r", encoding="utf-8") as arquivo:
         next(arquivo)
         for linha in arquivo:
             lista = linha.strip().split(",")
@@ -39,11 +41,13 @@ def maior_noventa():
             if valor >= 90:
                 print(linha)
 
+
 def adicionar_linha():
-    with open("produtos.csv", "a") as arquivo:
+    with open("produtos.csv", "a", encoding="utf-8") as arquivo:
         item = input('Digite o novo produto: ')
         arquivo.write('\n')
         arquivo.write(item)
+
 
 exibir_descricao()
 maior_valor()
